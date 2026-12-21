@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تطبيق الحمرا بلس</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0e0d10">
+<style>
+:root{--bg:#0e0d10;--fg:#f6eeee;--mut:#bba9ac;--line:rgba(255,255,255,.16);--acc:#e0594a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--fg);font:16px/1.6 Tahoma,"Segoe UI",Arial,sans-serif;padding:max(22px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));background:radial-gradient(700px 480px at 88% 2%,rgba(190,36,56,.6),transparent 65%),radial-gradient(620px 520px at 8% 48%,rgba(150,40,120,.34),transparent 65%),radial-gradient(700px 520px at 70% 100%,rgba(224,89,74,.3),transparent 65%),var(--bg)}
+.w{max-width:760px;margin:0 auto}
+.hd{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.hd img{width:76px;height:76px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+h1{margin:0;font-size:clamp(28px,6vw,42px);line-height:1.1;background:linear-gradient(90deg,#fff,#ee9aa5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.c{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(0,0,0,.24));border:1px solid var(--line);border-radius:24px;padding:22px;backdrop-filter:blur(18px);box-shadow:0 14px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.2)}
+.c.me{border-color:rgba(255,150,150,.8);box-shadow:0 0 0 2px rgba(224,89,74,.5),0 14px 44px rgba(0,0,0,.4)}
+h2{margin:0 0 4px;font-size:24px}
+.sm{color:var(--mut);font-size:13px;margin:0 0 14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;text-decoration:none;border:0;width:100%;cursor:pointer}
+.btn.w2{background:#fff;color:#1c1012}
+ol{margin:14px 0 0;padding-inline-start:22px}
+li{margin-bottom:8px;font-size:15px}
+b.k{background:rgba(255,255,255,.14);border-radius:6px;padding:0 6px;font-weight:700}
+.note{margin-top:18px;font-size:13px;color:var(--mut)}
+.link{margin-top:22px;text-align:center;font-size:14px}
+.link a{color:#ffd3d8}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="hd"><img src="icon-192.png" alt=""><div><h1>تطبيق الحمرا بلس</h1><p>دوام الأسبوع، مهام الأسبوع وحجوزات التصوير</p></div></div>
+
+  <div class="g">
+    <section class="c" id="and">
+      <h2>أندرويد</h2>
+      <p class="sm">ملف APK بتنزّلو وبتثبّتو مباشرة</p>
+      <a class="btn" href="https://github.com/ashumar23/ashumar23.github.io/releases/latest/download/hamra-plus.apk">تنزيل التطبيق</a>
+      <ol>
+        <li>اكبس <b class="k">تنزيل التطبيق</b> وافتح الملف بس يخلص.</li>
+        <li>إذا طلب منك، اسمح بـ <b class="k">تثبيت تطبيقات من مصادر غير معروفة</b> للمتصفح.</li>
+        <li>اكبس <b class="k">تثبيت</b>، وبيطلع التطبيق بين تطبيقاتك.</li>
+      </ol>
+    </section>
+
+    <section class="c" id="ios">
+      <h2>آيفون</h2>
+      <p class="sm">لازم تفتح هالصفحة بـ Safari</p>
+      <a class="btn w2" href="./">افتح البرنامج</a>
+      <ol>
+        <li>اكبس <b class="k">افتح البرنامج</b>.</li>
+        <li>بصفحة البرنامج، اكبس زر المشاركة <b class="k">⬆︎</b> تحت الشاشة.</li>
+        <li>انزل واختار <b class="k">إضافة إلى الشاشة الرئيسية</b> (Add to Home Screen).</li>
+        <li>اكبس <b class="k">إضافة</b>، وبيطلع أيقونة الحمرا بلس متل أي تطبيق.</li>
+      </ol>
+    </section>
+  </div>
+
+  <p class="note">التطبيق بيتحدّث لحالو كل ما يتعدّل البرنامج. المعلومات بتنحفظ على كل تلفون لحالو.</p>
+  <p class="link"><a href="./">أو افتح البرنامج من المتصفح ←</a></p>
+</div>
+<script>
+{ const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), and=/Android/.test(ua);
+  const el=document.getElementById(ios?'ios':and?'and':'');
+  if(el){el.classList.add('me');el.parentNode.prepend(el)} }
+</script>
+</body>
+</html>
