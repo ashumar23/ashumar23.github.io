@@ -30,7 +30,7 @@
 .tk.bk .bv input[hidden]{display:none}
 .tk.bk .tm2{flex-wrap:nowrap}.tk.bk .tm2 input[type=time]{flex:0 1 auto;min-width:0;width:100px;color:#ffd3d8;font-weight:800;direction:ltr;color-scheme:dark}
 .bk select{flex:1;min-width:0;font:inherit;font-size:13px;font-weight:700;color:var(--fg);background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:5px 8px;color-scheme:dark}
-.phs{gap:5px}.phs button{flex:none;padding:4px 10px;font-size:12px;border-radius:8px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.22);color:var(--fg);backdrop-filter:none}.phs button.on{background:#fff;color:#a01226;border-color:#fff} .lc{display:inline-flex;gap:4px}
+.phs{flex-direction:column;align-items:stretch}.phb{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:start;font:inherit;font-size:13px;font-weight:700;color:var(--fg);background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:5px 8px;backdrop-filter:none}.phb em{font-style:normal;color:var(--mut);font-weight:600}.phb i{font-style:normal;font-size:11px;transition:transform .2s}.phb.op i{transform:rotate(180deg)}.phl{display:flex;flex-wrap:wrap;gap:5px;padding-top:6px}.phl[hidden]{display:none} .phl button{flex:none;padding:4px 10px;font-size:12px;border-radius:8px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.22);color:var(--fg);backdrop-filter:none}.phl button.on{background:#fff;color:#a01226;border-color:#fff} .lc{display:inline-flex;gap:4px}
 .lc button{flex:none;padding:4px 12px;font-size:12px;border-radius:8px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.22);color:var(--fg);backdrop-filter:none}
 .lc button.on{background:#fff;color:#a01226;border-color:#fff}
 .bchip em{font-style:normal;font-size:10.5px;padding:0 5px;border-radius:5px;background:rgba(0,0,0,.3);margin-inline-end:2px} #bsp{margin-bottom:14px}.bsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}.lsec h3{margin:0 0 8px}
@@ -49,6 +49,7 @@ var JH=['فقرات','برومو','بودكاست','انغليزي','تلفزي�
 var PH=['سلامي','قطايا','حمزة','جواد رزق','طفيلي','عباس هاشم','علي فهدة','مصطفى'];try{var p0=JSON.parse(localStorage.getItem('rbookph')||'null');if(Array.isArray(p0))PH=p0}catch(e){}
 var LS={jh:{a:function(){return JH},k:'rbookjh',f:'jh',e:'ما في جهات.'},ph:{a:function(){return PH},k:'rbookph',f:'ws',e:'ما في مصوّرين.'}};
 function saveL(n){try{localStorage.setItem(LS[n].k,JSON.stringify(LS[n].a()))}catch(e){}}
+function phsum(it){var w=it.ws||[];return w.length?esc(w.join('، ')):'<em>اختر المصوّرين</em>'}
 function bwhen(it){return it.tm?(it.te?it.tm+'–'+it.te:it.tm):''}
 var MON=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
 var BV={mode:'m',d:TODAYI},BANIM=true,BSORT=true,BNEW=-1;
@@ -89,7 +90,7 @@ function renderB(){
     +'<div class="bf"><span class="bl">الموعد</span><div class="bv tm2">من <input type="time" data-f="tm"'+at+' value="'+esc(it.tm||'')+'"> إلى <input type="time" data-f="te"'+at+' value="'+esc(it.te||'')+'"></div></div>'
     +'<div class="bf"><span class="bl">الجهة</span><div class="bv"><select data-f="jh"'+at+'><option value="">اختر الجهة</option>'+(it.jh&&JH.indexOf(it.jh)<0?'<option selected>'+esc(it.jh)+'</option>':'')+JH.map(function(x){return'<option'+(it.jh==x?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></div></div>'
     +'<div class="bf"><span class="bl">المكان</span><div class="bv"><span class="lc"><button data-a="lc" data-v="s"'+at+(it.lc=='s'?' class="on"':'')+'>استديو</button><button data-a="lc" data-v="o"'+at+(it.lc=='o'?' class="on"':'')+'>خارجي</button></span><input data-f="pl"'+at+' placeholder="وين؟" value="'+esc(it.pl||'')+'"'+(it.lc=='o'?'':' hidden')+'></div></div>'
-    +'<div class="bf"><span class="bl">المصوّرين</span><div class="bv phs">'+PH.concat((it.ws||[]).filter(function(x){return PH.indexOf(x)<0})).map(function(x){return'<button data-a="ph" data-v="'+esc(x)+'"'+at+((it.ws||[]).indexOf(x)>=0?' class="on"':'')+'>'+esc(x)+'</button>'}).join('')+'</div></div>'
+    +'<div class="bf"><span class="bl">المصوّرين</span><div class="bv phs"><button class="phb" data-a="pht"'+at+'><span>'+phsum(it)+'</span><i>▾</i></button><div class="phl" hidden>'+PH.concat((it.ws||[]).filter(function(x){return PH.indexOf(x)<0})).map(function(x){return'<button data-a="ph" data-v="'+esc(x)+'"'+at+((it.ws||[]).indexOf(x)>=0?' class="on"':'')+'>'+esc(x)+'</button>'}).join('')+'</div></div></div>'
     +'<div class="nt"'+(it.o?'':' hidden')+'><textarea rows="2" data-f="n"'+at+' placeholder="ملاحظات...">'+esc(it.n||'')+'</textarea></div></div>';
   });
   if(!arr.length)h+='<div class="bempty">ما في حجوزات بهاليوم.</div>';
@@ -108,7 +109,8 @@ bg.addEventListener('click',function(ev){var c=ev.target.closest('.bc');if(c){BV
  var b=ev.target.closest('button');if(!b)return;var a=bdayArr(),j=+b.dataset.j,it=a[j];
  if(b.dataset.a=='chk'&&it){it.d=!it.d;saveB();b.closest('.tk').classList.toggle('done',!!it.d)}
  else if(b.dataset.a=='note'&&it){it.o=!it.o;saveB();var nt=b.closest('.tk').querySelector('.nt');nt.hidden=!it.o;b.textContent=it.o?'−':'+';b.classList.toggle('on',!!it.o);if(it.o){var ta=nt.querySelector('textarea');ta.style.height='auto';ta.style.height=ta.scrollHeight+'px';ta.focus()}}
- else if(b.dataset.a=='ph'&&it){it.ws=it.ws||[];var v=b.dataset.v,q=it.ws.indexOf(v);if(q>=0)it.ws.splice(q,1);else it.ws.push(v);b.classList.toggle('on',q<0);saveB()}
+ else if(b.dataset.a=='ph'&&it){it.ws=it.ws||[];var v=b.dataset.v,q=it.ws.indexOf(v);if(q>=0)it.ws.splice(q,1);else it.ws.push(v);b.classList.toggle('on',q<0);saveB();b.closest('.phs').querySelector('.phb span').innerHTML=phsum(it)}
+ else if(b.dataset.a=='pht'){var pl2=b.nextElementSibling;pl2.hidden=!pl2.hidden;b.classList.toggle('op',!pl2.hidden)}
  else if(b.dataset.a=='lc'&&it){it.lc=it.lc==b.dataset.v?'':b.dataset.v;saveB();var tk=b.closest('.tk');tk.querySelectorAll('[data-a=lc]').forEach(function(x){x.classList.toggle('on',x.dataset.v==it.lc)});var pi=tk.querySelector('[data-f=pl]');pi.hidden=it.lc!='o';if(it.lc=='o')pi.focus()}
  else if(b.dataset.a=='del'&&it){a.splice(j,1);saveB();renderB()}
  else if(b.dataset.a=='add'){a.push({t:'',gs:'',ws:[],tm:'',te:'',jh:'',lc:'',pl:''});saveB();BNEW=a.length-1;renderB();bfocus(a.length-1)}
