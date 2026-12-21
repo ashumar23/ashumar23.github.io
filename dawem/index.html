@@ -105,7 +105,7 @@ var bg=document.getElementById('bgrid');
 function bin(ev){var t=ev.target,f=t.dataset.f;if(!f)return;var it=bdayArr()[+t.dataset.j];if(f=='w'&&t.tagName=='SELECT'&&ev.type=='input')return;if(!it)return;it[f]=t.value;if(t.tagName=='TEXTAREA'){t.style.height='auto';t.style.height=t.scrollHeight+'px'}if(f=='n')t.closest('.tk').querySelector('.pl').classList.toggle('has',!!t.value);saveB()}
 bg.addEventListener('input',bin);bg.addEventListener('change',function(ev){if(ev.target.tagName=='SELECT')bin(ev)});
 bg.addEventListener('keydown',function(ev){var t=ev.target;if(ev.key=='Enter'&&!ev.shiftKey&&!ev.isComposing&&t.dataset.f=='t'){ev.preventDefault();var a=bdayArr(),j=+t.dataset.j;a.splice(j+1,0,{t:'',gs:'',ws:[],tm:'',te:'',jh:'',lc:'',pl:''});saveB();BNEW=j+1;renderB();bfocus(j+1)}});
-bg.addEventListener('click',function(ev){var c=ev.target.closest('.bc');if(c){BV.d=c.dataset.day;BV.mode='d';BANIM=true;BSORT=true;renderB();window.scrollTo(0,0);return}
+bg.addEventListener('click',function(ev){var c=ev.target.closest('.bc');if(c){BV.d=c.dataset.day;BV.mode='d';BANIM=true;BSORT=true;renderB();window.scrollTo(0,0);try{history.pushState({v:'v-book',bd:1,d:((history.state||{}).d||0)+1},'')}catch(e){}return}
  var b=ev.target.closest('button');if(!b)return;var a=bdayArr(),j=+b.dataset.j,it=a[j];
  if(b.dataset.a=='chk'&&it){it.d=!it.d;saveB();b.closest('.tk').classList.toggle('done',!!it.d)}
  else if(b.dataset.a=='note'&&it){it.o=!it.o;saveB();var nt=b.closest('.tk').querySelector('.nt');nt.hidden=!it.o;b.textContent=it.o?'−':'+';b.classList.toggle('on',!!it.o);if(it.o){var ta=nt.querySelector('textarea');ta.style.height='auto';ta.style.height=ta.scrollHeight+'px';ta.focus()}}
@@ -136,4 +136,19 @@ document.querySelectorAll('.lsec').forEach(function(sec){var n=sec.dataset.l,L=L
  inp.addEventListener('keydown',function(ev){if(ev.key=='Enter'){ev.preventDefault();add()}});
 });
 document.getElementById('bset').onclick=function(){var p=document.getElementById('bsp');p.hidden=!p.hidden;if(!p.hidden){renderL('jh');renderL('ph')}};
+
+/* phone back button: each screen is a history step */
+var goRaw=go;
+function curView(){var r='home';['v-shifts','v-tasks','v-book'].forEach(function(id){if(!document.getElementById(id).hidden)r=id});return r}
+go=function(v){
+ if(v=='home'){var s=history.state;if(s&&s.d>0){history.go(-s.d);return}goRaw('home');return}
+ goRaw(v);try{history.pushState({v:v,d:((history.state||{}).d||0)+1},'')}catch(e){}
+};
+try{history.replaceState({v:'home',d:0},'')}catch(e){}
+window.addEventListener('popstate',function(e){
+ var s=e.state||{v:'home'};
+ if(s.v=='v-book'&&curView()=='v-book'){BV.mode=s.bd?'d':'m';BANIM=true;BSORT=true;renderB();window.scrollTo(0,0);return}
+ var dl=document.getElementById('dlg');if(dl&&!dl.hidden)dl.hidden=true;
+ goRaw(s.v||'home');
+});
  render(); try{if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){} </script> </body> </html>
