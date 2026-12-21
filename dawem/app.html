@@ -39,12 +39,13 @@ b.k{background:rgba(255,255,255,.14);border-radius:6px;padding:0 6px;font-weight
   <div class="g">
     <section class="c" id="and">
       <h2>أندرويد</h2>
-      <p class="sm">ملف APK بتنزّلو وبتثبّتو مباشرة</p>
-      <a class="btn" href="https://github.com/ashumar23/ashumar23.github.io/releases/latest/download/hamra-plus.apk">تنزيل التطبيق</a>
+      <p class="sm">افتح هالصفحة بـ Chrome</p>
+      <button class="btn" id="inst" hidden>تثبيت التطبيق</button>
+      <a class="btn w2" id="openA" href="./">افتح البرنامج</a>
       <ol>
-        <li>اكبس <b class="k">تنزيل التطبيق</b> وافتح الملف بس يخلص.</li>
-        <li>إذا طلب منك، اسمح بـ <b class="k">تثبيت تطبيقات من مصادر غير معروفة</b> للمتصفح.</li>
-        <li>اكبس <b class="k">تثبيت</b>، وبيطلع التطبيق بين تطبيقاتك.</li>
+        <li>اكبس <b class="k">افتح البرنامج</b>.</li>
+        <li>اكبس عالتلت نقاط <b class="k">⋮</b> فوق بـ Chrome.</li>
+        <li>اختار <b class="k">تثبيت التطبيق</b> (Install app) أو <b class="k">إضافة إلى الشاشة الرئيسية</b>.</li>
       </ol>
     </section>
 
@@ -67,7 +68,11 @@ b.k{background:rgba(255,255,255,.14);border-radius:6px;padding:0 6px;font-weight
 <script>
 { const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), and=/Android/.test(ua);
   const el=document.getElementById(ios?'ios':and?'and':'');
-  if(el){el.classList.add('me');el.parentNode.prepend(el)} }
+  if(el){el.classList.add('me');el.parentNode.prepend(el)}
+  let dp=null;const ib=document.getElementById('inst');
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.hidden=false;document.getElementById('openA').hidden=true});
+  ib.addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;ib.hidden=true});
+  try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){} }
 </script>
 </body>
 </html>
